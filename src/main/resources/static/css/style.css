@@ -400,6 +400,46 @@ img {
     }
 }
 
+@keyframes soft-rise {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .screen.active .timeline-item,
+    .screen.active .letter,
+    .screen.active .gallery,
+    .screen.active .secondary-btn,
+    .options .option-btn {
+        animation: soft-rise 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+    }
+
+    .screen.active .timeline-item:nth-child(1) { animation-delay: 0.04s; }
+    .screen.active .timeline-item:nth-child(2) { animation-delay: 0.08s; }
+    .screen.active .timeline-item:nth-child(3) { animation-delay: 0.12s; }
+    .screen.active .timeline-item:nth-child(4) { animation-delay: 0.16s; }
+    .screen.active .timeline-item:nth-child(5) { animation-delay: 0.20s; }
+
+    .screen.active .letter { animation-delay: 0.26s; }
+    .screen.active .gallery { animation-delay: 0.34s; }
+    .screen.active .secondary-btn { animation-delay: 0.42s; }
+
+    .options .option-btn:nth-child(1) { animation-delay: 0.02s; }
+    .options .option-btn:nth-child(2) { animation-delay: 0.06s; }
+    .options .option-btn:nth-child(3) { animation-delay: 0.10s; }
+    .options .option-btn:nth-child(4) { animation-delay: 0.14s; }
+
+    .memory.visible {
+        animation: soft-rise 0.4s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
