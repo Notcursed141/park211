@@ -40,12 +40,12 @@ public class QuizContent {
             )
     );
 
-    private final List<String> timeline = List.of(
-            "23 октября познакомились в зале",
-            "30 октября первый раз пошли гулять возле зала",
-            "14 ноября Дима признался",
-            "18 ноября Даша сказала да",
-            "20 ноября первый поцелуй"
+    private final List<TimelineItem> timeline = List.of(
+            new TimelineItem("23 октября", "познакомились в зале"),
+            new TimelineItem("30 октября", "первый раз пошли гулять возле зала"),
+            new TimelineItem("14 ноября", "Дима признался"),
+            new TimelineItem("18 ноября", "Даша сказала да"),
+            new TimelineItem("20 ноября", "первый поцелуй")
     );
 
     private final String letter = "Даша. Я собрал это не чтобы проверить тебя. Я собрал это, чтобы ты увидела: я помню. По дням. С самого зала. Когда скучаю, включаю Park Music — Onda Andar. Спасибо, что сказала да. Мне дорого всё, что между нами, и я хочу беречь это. Твой Пупс.";
@@ -54,7 +54,7 @@ public class QuizContent {
         return questions;
     }
 
-    public List<String> getTimeline() {
+    public List<TimelineItem> getTimeline() {
         return timeline;
     }
 

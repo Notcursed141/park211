@@ -5,6 +5,7 @@
     const startBtn = document.getElementById('start-btn');
     const restartBtn = document.getElementById('restart-btn');
     const progress = document.getElementById('progress');
+    const progressBar = document.getElementById('progress-bar');
     const progressFill = document.getElementById('progress-fill');
     const questionTitle = document.getElementById('question-title');
     const optionsContainer = document.getElementById('options');
@@ -27,6 +28,8 @@
         const current = Math.min(currentIndex + 1, total);
         progress.textContent = `Вопрос ${current} из ${total}`;
         progressFill.style.width = `${(current / total) * 100}%`;
+        progressBar.setAttribute('aria-valuemax', String(total));
+        progressBar.setAttribute('aria-valuenow', String(current));
     }
 
     function clearFeedback() {

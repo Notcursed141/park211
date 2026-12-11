@@ -3,17 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#241a1d">
+    <meta name="theme-color" content="#21171a">
+    <meta name="description" content="Маленький тест про нашу историю.">
     <title>Для Даши</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css(v=4)}">
 </head>
 <body>
 <main class="page">
-    <div class="ambient ambient-a"></div>
-    <div class="ambient ambient-b"></div>
+    <div class="ambient ambient-a" aria-hidden="true"></div>
+    <div class="ambient ambient-b" aria-hidden="true"></div>
 
     <section class="card screen active" id="intro-screen" aria-labelledby="intro-title">
         <p class="eyebrow">23.10 — 20.11</p>
@@ -21,12 +22,14 @@
         <p class="lead">Это маленький тест. Ответы знаешь только ты.</p>
         <p class="subtle-note">от Пупса</p>
         <button class="primary-btn" id="start-btn" type="button">Начать</button>
+        <p class="visit-note" th:text="${visitLabel}">Страницу открывали 1 раз</p>
     </section>
 
-    <section class="card screen" id="quiz-screen" aria-live="polite">
+    <section class="card screen" id="quiz-screen" aria-live="polite" aria-labelledby="question-title">
         <div class="quiz-top">
             <p class="eyebrow" id="progress">Вопрос 1 из 5</p>
-            <div class="progress-bar" aria-hidden="true">
+            <div class="progress-bar" id="progress-bar" role="progressbar"
+                 aria-label="Прогресс теста" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1">
                 <div class="progress-fill" id="progress-fill"></div>
             </div>
         </div>
@@ -42,8 +45,9 @@
 
         <div class="timeline" aria-label="Лента воспоминаний">
             <div class="timeline-item" th:each="item : ${timeline}">
+                <span class="timeline-date" th:text="${item.date}"></span>
                 <span class="timeline-dot" aria-hidden="true"></span>
-                <p th:text="${item}"></p>
+                <p th:text="${item.text}"></p>
             </div>
         </div>
 
@@ -53,7 +57,8 @@
 
         <div class="gallery">
             <figure class="photo-card photo-main">
-                <img th:src="@{/images/together.jpg}" src="/images/together.jpg" alt="Наше фото" class="photo" loading="lazy"
+                <img th:src="@{/images/together.jpg(v=2)}" src="/images/together.jpg?v=2"
+                     alt="Наше фото" class="photo" loading="lazy"
                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                 <div class="photo-placeholder" style="display:none;">
                     <span>Сюда наше фото</span>
@@ -62,13 +67,16 @@
 
             <div class="kitten-grid">
                 <figure class="photo-card">
-                    <img th:src="@{/images/kitten-1.jpg}" src="/images/kitten-1.jpg" alt="Котёнок" class="photo" loading="lazy">
+                    <img th:src="@{/images/kitten-1.jpg(v=2)}" src="/images/kitten-1.jpg?v=2"
+                         alt="Котёнок" class="photo" loading="lazy">
                 </figure>
                 <figure class="photo-card">
-                    <img th:src="@{/images/kitten-2.jpg}" src="/images/kitten-2.jpg" alt="Котёнок" class="photo" loading="lazy">
+                    <img th:src="@{/images/kitten-2.jpg(v=2)}" src="/images/kitten-2.jpg?v=2"
+                         alt="Котёнок" class="photo" loading="lazy">
                 </figure>
                 <figure class="photo-card">
-                    <img th:src="@{/images/kitten-3.jpg}" src="/images/kitten-3.jpg" alt="Котёнок" class="photo" loading="lazy">
+                    <img th:src="@{/images/kitten-3.jpg(v=2)}" src="/images/kitten-3.jpg?v=2"
+                         alt="Котёнок" class="photo" loading="lazy">
                 </figure>
             </div>
         </div>
@@ -80,6 +88,6 @@
 <script th:inline="javascript">
     const QUESTIONS = JSON.parse(/*[[${questionsJson}]]*/ '[]');
 </script>
-<script th:src="@{/js/app.js}"></script>
+<script th:src="@{/js/app.js(v=2)}"></script>
 </body>
 </html>
