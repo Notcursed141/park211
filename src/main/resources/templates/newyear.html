@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#21171a">
+    <meta name="description" content="Новогоднее поздравление.">
+    <title>С новым годом, Котёнок</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css(v=6)}">
+</head>
+<body class="newyear-body">
+<main class="page">
+    <div class="ambient ambient-a" aria-hidden="true"></div>
+    <div class="ambient ambient-b" aria-hidden="true"></div>
+
+    <div class="shell">
+        <div class="account-bar">
+            <span class="account-name" th:text="${accountName}">Котёнок</span>
+            <form action="/logout" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <button class="logout-btn" type="submit">Выйти</button>
+            </form>
+        </div>
+
+        <section class="card newyear-card" aria-labelledby="newyear-title">
+            <p class="eyebrow">01.01.2027</p>
+            <h1 id="newyear-title" class="hero-title">Котёнок</h1>
+            <p class="lead">С новым годом.</p>
+
+            <div class="letter newyear-letter">
+                <p>Прошлый год подарил мне тебя. Всё началось 23 октября в зале, потом была прогулка 30 октября, признание 14 ноября, твоё «да» 18 ноября и первый поцелуй 20 ноября. Я помню эти дни.</p>
+                <p>В новом году хочу того же: быть рядом, спокойно и бережно. Когда скучаю, включаю Park Music — Onda Andar.</p>
+                <p>Спасибо, что ты есть. С новым годом, Котёнок.</p>
+                <p class="newyear-sign">Твой Дима</p>
+            </div>
+
+            <a class="primary-btn newyear-back" href="/">Назад</a>
+        </section>
+    </div>
+</main>
+</body>
+</html>

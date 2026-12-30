@@ -151,7 +151,7 @@
     });
 
     updateProgress();
-    if (document.body.dataset.openGallery === 'true' || window.location.hash === '#gallery') {
+    if (window.location.hash === '#gallery') {
         openGallery();
     }
 })();

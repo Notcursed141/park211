@@ -152,9 +152,7 @@ img {
 .logout-btn:focus-visible,
 .chip-btn:focus-visible,
 .ghost-btn:focus-visible,
-.delete-btn:focus-visible,
-.login-form input:focus-visible,
-.file-input:focus-visible {
+.login-form input:focus-visible {
     outline: 3px solid rgba(181, 127, 139, 0.45);
     outline-offset: 3px;
 }
@@ -604,27 +602,6 @@ img {
     font-size: 0.78rem;
 }
 
-.form-message {
-    margin: 0 2px;
-    padding: 10px 14px;
-    border-radius: 12px;
-    background: var(--rose-soft);
-    color: var(--rose-deep);
-    font-size: 0.88rem;
-    text-align: center;
-}
-
-.form-message.error {
-    background: rgba(155, 74, 86, 0.12);
-    color: #8a3f4b;
-}
-
-.photo-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
 .photo-card {
     margin: 0;
     overflow: hidden;
@@ -638,106 +615,57 @@ img {
     display: block;
     width: 100%;
     height: auto;
-    max-height: 560px;
+}
+
+.photo-featured .photo {
+    aspect-ratio: 4 / 5;
     object-fit: cover;
 }
 
-.photo-meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
-    padding: 10px 14px 0;
-    color: var(--muted);
-    font-size: 0.78rem;
 }
 
-.delete-form {
-    display: flex;
-    justify-content: flex-end;
-    padding: 6px 14px 12px;
+.photo-grid .photo {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
 }
 
-.delete-btn {
-    appearance: none;
-    padding: 6px 12px;
-    border: 0;
-    border-radius: 999px;
-    background: transparent;
-    color: #925866;
-    font-size: 0.78rem;
-    cursor: pointer;
+.newyear-btn {
+    margin-top: 14px;
 }
 
-.delete-btn:hover {
-    background: rgba(181, 127, 139, 0.12);
-}
-
-.photo-placeholder {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    padding: 24px;
-    border: 1px dashed rgba(141, 88, 100, 0.35);
-    border-radius: 20px;
-    background: linear-gradient(180deg, #efe4da, #e6d7cc);
-    color: var(--muted);
-    font-size: 0.95rem;
+/* New year */
+.newyear-card {
+    padding-top: 42px;
     text-align: center;
 }
 
-.upload-form {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 6px;
-    padding: 18px 16px;
-    border: 1px solid rgba(141, 88, 100, 0.16);
-    border-radius: 20px;
-    background: rgba(255, 253, 250, 0.72);
+.newyear-card .lead {
+    margin-bottom: 22px;
 }
 
-.upload-label {
-    color: #2b1f22;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.45rem;
-    font-weight: 600;
+.newyear-letter {
+    text-align: left;
 }
 
-.file-input {
-    width: 100%;
-    padding: 12px;
-    border: 1px dashed rgba(141, 88, 100, 0.35);
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.6);
-    color: var(--ink-soft);
-    font-size: 0.86rem;
+.newyear-letter p + p {
+    margin-top: 14px;
 }
 
-.file-input::file-selector-button {
-    margin-right: 12px;
-    padding: 8px 14px;
-    border: 1px solid rgba(141, 88, 100, 0.28);
-    border-radius: 999px;
-    background: var(--rose-soft);
+.newyear-sign {
+    margin-top: 18px;
     color: var(--rose-deep);
-    font: inherit;
-    cursor: pointer;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    text-align: right;
 }
 
-.upload-btn {
-    margin-top: 2px;
-    min-height: 50px;
-}
-
-.upload-hint {
-    margin: 0;
-    color: var(--muted);
-    font-size: 0.76rem;
-    line-height: 1.5;
-    text-align: center;
+.newyear-back {
+    text-decoration: none;
 }
 
 /* Login */
