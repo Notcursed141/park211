@@ -9,85 +9,107 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" th:href="@{/css/style.css(v=4)}">
+    <link rel="stylesheet" th:href="@{/css/style.css(v=5)}">
 </head>
-<body>
+<body th:attr="data-open-gallery=${openGallery}">
 <main class="page">
     <div class="ambient ambient-a" aria-hidden="true"></div>
     <div class="ambient ambient-b" aria-hidden="true"></div>
 
-    <section class="card screen active" id="intro-screen" aria-labelledby="intro-title">
-        <p class="eyebrow">23.10 — 20.11</p>
-        <h1 id="intro-title" class="hero-title">Любимая</h1>
-        <p class="lead">Это маленький тест. Ответы знаешь только ты.</p>
-        <p class="subtle-note">от Пупса</p>
-        <button class="primary-btn" id="start-btn" type="button">Начать</button>
-        <p class="visit-note" th:text="${visitLabel}">Страницу открывали 1 раз</p>
-    </section>
+    <div class="shell">
+        <div class="account-bar">
+            <span class="account-name" th:text="${accountName}">Котёнок</span>
+            <form action="/logout" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <button class="logout-btn" type="submit">Выйти</button>
+            </form>
+        </div>
 
-    <section class="card screen" id="quiz-screen" aria-live="polite" aria-labelledby="question-title">
-        <div class="quiz-top">
-            <p class="eyebrow" id="progress">Вопрос 1 из 5</p>
-            <div class="progress-bar" id="progress-bar" role="progressbar"
-                 aria-label="Прогресс теста" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1">
-                <div class="progress-fill" id="progress-fill"></div>
+        <section class="card screen active" id="intro-screen" aria-labelledby="intro-title">
+            <p class="eyebrow">23.10 — 20.11</p>
+            <h1 id="intro-title" class="hero-title">Любимая</h1>
+            <p class="lead">Это маленький тест. Ответы знаешь только ты.</p>
+            <p class="subtle-note">от Пупса</p>
+            <button class="primary-btn" id="start-btn" type="button">Начать</button>
+            <p class="visit-note" th:text="${visitLabel}">Страницу открывали 1 раз</p>
+            <a class="ghost-btn" href="#gallery">Фотографии</a>
+        </section>
+
+        <section class="card screen" id="quiz-screen" aria-live="polite" aria-labelledby="question-title">
+            <div class="quiz-top">
+                <p class="eyebrow" id="progress">Вопрос 1 из 5</p>
+                <div class="progress-bar" id="progress-bar" role="progressbar"
+                     aria-label="Прогресс теста" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
             </div>
-        </div>
-        <h2 class="question-title" id="question-title"></h2>
-        <div class="options" id="options" role="group" aria-label="Варианты ответа"></div>
-        <p class="feedback" id="feedback" aria-live="polite"></p>
-        <p class="memory" id="memory" aria-live="polite"></p>
-    </section>
+            <h2 class="question-title" id="question-title"></h2>
+            <div class="options" id="options" role="group" aria-label="Варианты ответа"></div>
+            <p class="feedback" id="feedback" aria-live="polite"></p>
+            <p class="memory" id="memory" aria-live="polite"></p>
+        </section>
 
-    <section class="card screen" id="final-screen" aria-labelledby="final-title">
-        <p class="eyebrow">23.10 — 20.11</p>
-        <h2 id="final-title" class="final-title">Это всё про нас</h2>
+        <section class="card screen" id="final-screen" aria-labelledby="final-title">
+            <p class="eyebrow">23.10 — 20.11</p>
+            <h2 id="final-title" class="final-title">Это всё про нас</h2>
 
-        <div class="timeline" aria-label="Лента воспоминаний">
-            <div class="timeline-item" th:each="item : ${timeline}">
-                <span class="timeline-date" th:text="${item.date}"></span>
-                <span class="timeline-dot" aria-hidden="true"></span>
-                <p th:text="${item.text}"></p>
+            <div class="timeline" aria-label="Лента воспоминаний">
+                <div class="timeline-item" th:each="item : ${timeline}">
+                    <span class="timeline-date" th:text="${item.date}"></span>
+                    <span class="timeline-dot" aria-hidden="true"></span>
+                    <p th:text="${item.text}"></p>
+                </div>
             </div>
-        </div>
 
-        <div class="letter">
-            <p th:text="${letter}"></p>
-        </div>
+            <div class="letter">
+                <p th:text="${letter}"></p>
+            </div>
 
-        <div class="gallery">
-            <figure class="photo-card photo-main">
-                <img th:src="@{/images/together.jpg(v=2)}" src="/images/together.jpg?v=2"
-                     alt="Наше фото" class="photo" loading="lazy"
-                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                <div class="photo-placeholder" style="display:none;">
+            <div class="gallery" id="gallery">
+                <div class="gallery-head">
+                    <h3>Наши фото</h3>
+                    <span th:text="${#lists.isEmpty(photos)} ? 'Пока пусто' : ${#lists.size(photos)} + ' шт.'">Пока пусто</span>
+                </div>
+
+                <p class="form-message" th:if="${notice}" th:text="${notice}" role="status"></p>
+                <p class="form-message error" th:if="${uploadError}" th:text="${uploadError}" role="alert"></p>
+
+                <div class="photo-placeholder" th:if="${#lists.isEmpty(photos)}">
                     <span>Сюда наше фото</span>
                 </div>
-            </figure>
 
-            <div class="kitten-grid">
-                <figure class="photo-card">
-                    <img th:src="@{/images/kitten-1.jpg(v=2)}" src="/images/kitten-1.jpg?v=2"
-                         alt="Котёнок" class="photo" loading="lazy">
-                </figure>
-                <figure class="photo-card">
-                    <img th:src="@{/images/kitten-2.jpg(v=2)}" src="/images/kitten-2.jpg?v=2"
-                         alt="Котёнок" class="photo" loading="lazy">
-                </figure>
-                <figure class="photo-card">
-                    <img th:src="@{/images/kitten-3.jpg(v=2)}" src="/images/kitten-3.jpg?v=2"
-                         alt="Котёнок" class="photo" loading="lazy">
-                </figure>
+                <div class="photo-list">
+                    <figure class="photo-card" th:each="photo : ${photos}">
+                        <img class="photo" th:src="@{/photos/{id}(id=${photo.id})}"
+                             th:alt="'Наше фото от ' + ${photo.uploader}" loading="lazy">
+                        <figcaption class="photo-meta">
+                            <span th:text="${photo.uploader}"></span>
+                            <span th:text="${photo.uploadedAt}"></span>
+                        </figcaption>
+                        <form class="delete-form" th:action="@{/photos/{id}/delete(id=${photo.id})}" method="post">
+                            <button class="delete-btn" type="submit">Удалить</button>
+                        </form>
+                    </figure>
+                </div>
+
+                <form class="upload-form" action="/upload" method="post" enctype="multipart/form-data">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                    <label class="upload-label" for="photo-input">Добавить фото</label>
+                    <input class="file-input" id="photo-input" name="files" type="file"
+                           accept="image/jpeg,image/png,image/webp,image/gif" multiple required>
+                    <button class="primary-btn upload-btn" type="submit">Сохранить</button>
+                    <p class="upload-hint">jpg, png, webp или gif. До 10 мб каждое. Фото увидят оба аккаунта.</p>
+                </form>
             </div>
-        </div>
 
-        <button class="primary-btn secondary-btn" id="restart-btn" type="button">Пройти ещё раз</button>
-    </section>
+            <button class="primary-btn secondary-btn" id="restart-btn" type="button">Пройти ещё раз</button>
+        </section>
+    </div>
 </main>
 
 <script th:inline="javascript">
     const QUESTIONS = JSON.parse(/*[[${questionsJson}]]*/ '[]');
 </script>
-<script th:src="@{/js/app.js(v=2)}"></script>
+<script th:src="@{/js/app.js(v=3)}"></script>
 </body>
 </html>

@@ -11,6 +11,7 @@
     const optionsContainer = document.getElementById('options');
     const feedback = document.getElementById('feedback');
     const memory = document.getElementById('memory');
+    const gallery = document.getElementById('gallery');
 
     const questions = Array.isArray(QUESTIONS) ? QUESTIONS : [];
     let currentIndex = 0;
@@ -21,6 +22,19 @@
         [introScreen, quizScreen, finalScreen].forEach((el) => el.classList.remove('active'));
         screen.classList.add('active');
         window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    function clearHash() {
+        if (window.location.hash) {
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+    }
+
+    function openGallery() {
+        showScreen(finalScreen);
+        if (gallery) {
+            gallery.scrollIntoView({ behavior: 'auto', block: 'start' });
+        }
     }
 
     function updateProgress() {
@@ -110,6 +124,7 @@
     }
 
     function startQuiz() {
+        clearHash();
         currentIndex = 0;
         showScreen(quizScreen);
         renderQuestion();
@@ -117,6 +132,7 @@
 
     function restartQuiz() {
         clearTimeout(advanceTimer);
+        clearHash();
         currentIndex = 0;
         locked = false;
         showScreen(introScreen);
@@ -128,6 +144,14 @@
 
     startBtn.addEventListener('click', startQuiz);
     restartBtn.addEventListener('click', restartQuiz);
+    window.addEventListener('hashchange', () => {
+        if (window.location.hash === '#gallery') {
+            openGallery();
+        }
+    });
 
     updateProgress();
+    if (document.body.dataset.openGallery === 'true' || window.location.hash === '#gallery') {
+        openGallery();
+    }
 })();
